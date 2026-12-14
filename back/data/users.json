@@ -1,1 +1,8 @@
-[]
+[
+  {
+    "email": "mecano@gmail.com",
+    "mdp": "$2b$10$HTdoec5NL4XRUB3JyOJnsOaVGHRi2ukNCPecinrnYrdcbXeEgyYPC",
+    "role": "mecanicien",
+    "id": 1
+  }
+]

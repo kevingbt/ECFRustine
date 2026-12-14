@@ -18,5 +18,11 @@ export class AuthRouter implements Router {
         routes.post("/auth/login", { schema: { body: loginSchema } }, async (request, reply) => {
             return this.auth.login(request.body)
         })
+
+        routes.get("/auth/me", async (request) => {
+            const token = request.headers.authorization?.replace("Bearer ", "") ?? ""
+            const { id, email, role } = this.auth.authenticate(token)
+            return { id, email, role }
+        })
     }
 }
