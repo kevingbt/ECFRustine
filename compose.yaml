@@ -1,0 +1,14 @@
+services:
+  back:
+    build: ./back
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET manquant}
+    volumes:
+      - ./back/data:/app/data
+
+  front:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - back
