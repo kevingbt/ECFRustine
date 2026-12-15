@@ -24,7 +24,7 @@ export class JsonFileRdvRepository implements RdvRepository {
         for (const creneau of creneaux) {
             occurences[creneau] = (occurences[creneau] || 0) + 1 //on compte le nombre d'occurences de chaque créneau
         }
-        return CRENEAUX.filter((creneau) => occurences[creneau] < 3) //on retourne uniquement les créneaux disponibles
+        return CRENEAUX.filter((creneau) => (occurences[creneau] ?? 0) < 3) //on retourne uniquement les créneaux disponibles
     }
 
     create(data: NewRdv): Rdv {

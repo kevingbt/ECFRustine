@@ -13,6 +13,7 @@ export class RdvService {
         return this.rdvs.findByDate(date)
     }
 
+    /** Renvoie uniquement les créneaux disponibles pour une date donnée (- de 3 occurences) */
     findCreneau(date: string): Creneau[] {
         return this.rdvs.findCreneauByDate(date)
     }
