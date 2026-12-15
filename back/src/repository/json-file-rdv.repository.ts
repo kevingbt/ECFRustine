@@ -1,4 +1,4 @@
-import type { NewRdv, Rdv } from "../domain/rdv"
+import { CRENEAUX, type NewRdv, type Rdv, type Creneau } from "../domain/rdv"
 import type { RdvRepository } from "./rdv.repository.js"
 import type { JsonFile } from "./json-file.js"
 
@@ -15,6 +15,16 @@ export class JsonFileRdvRepository implements RdvRepository {
 
     findByDate(date: string): Rdv[] {
         return this.rdvs.filter((rdv) => rdv.date === date)
+    }
+
+    findCreneauByDate(date: string): Creneau[] {
+        const rdv = this.findByDate(date)
+        const creneaux = rdv.map((rdv) => rdv.creneau) //on liste tous les créneaux des rdv pour la date donnée
+        const occurences: Record<Creneau, number> = {} as Record<Creneau, number>
+        for (const creneau of creneaux) {
+            occurences[creneau] = (occurences[creneau] || 0) + 1 //on compte le nombre d'occurences de chaque créneau
+        }
+        return CRENEAUX.filter((creneau) => occurences[creneau] < 3) //on retourne uniquement les créneaux disponibles
     }
 
     create(data: NewRdv): Rdv {
