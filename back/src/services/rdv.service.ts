@@ -19,7 +19,6 @@ export class RdvService {
      * Lever une ConflictError si un rendez vous est demandé sur un créneau non disponible (+ de 3 rdv sur le même).
      */
     create(input: RdvInput): Rdv {
-
         const rdvCreneau = this.rdvs.findByDate(input.date).filter((rdv) => rdv.creneau === input.creneau);
         if (rdvCreneau.length >= 3) throw new ConflictError("Aucun rendez-vous disponible à ce créneau")
 
