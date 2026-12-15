@@ -9,9 +9,13 @@ export class RdvService {
     ) { }
 
     /** Les rendez vous pour une date ou un créneau donné. Lever une NotFoundError s'ils n'existent pas. */
-
     getByDate(date: string): Rdv[] {
         return this.rdvs.findByDate(date)
+    }
+
+    /** Renvoie uniquement les créneaux disponibles pour une date donnée (- de 3 occurences) */
+    findCreneau(date: string): Creneau[] {
+        return this.rdvs.findCreneauByDate(date)
     }
 
     /**

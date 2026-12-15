@@ -12,3 +12,8 @@ export function createRdv(nom: string, prenom: string, email: string, date: stri
         body: JSON.stringify({ nom, prenom, email, date, creneau, prestation }),
     })
 }
+
+export function getCreneaux(date: string) {
+    const url = `/rdv/creneaux?date=${date}`
+    return request<Creneau[]>(url)
+}

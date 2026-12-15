@@ -25,5 +25,11 @@ export class RdvRouter implements Router {
             const rdv = await this.rdv.create(request.body)
             return reply.code(201).send(rdv)
         })
+
+        routes.get("/rdv/creneaux", { schema: { querystring: rdvSearchSchema } },
+            async (request) => {
+                return this.rdv.findCreneau(request.query.date)
+            }
+        )
     }
 }
