@@ -1,19 +1,17 @@
 import type { Rdv, Creneau } from "../domain/rdv"
-import { ConflictError, NotFoundError } from "../errors/domain.error"
+import { ConflictError } from "../errors/domain.error"
 import type { RdvRepository } from "../repository/rdv.repository"
 import type { RdvInput } from "../schemas/rdv.schemas"
 
 export class RdvService {
     constructor(
-        private rdvs: RdvRepository,
+        private rdvs: RdvRepository
     ) { }
 
     /** Les rendez vous pour une date ou un créneau donné. Lever une NotFoundError s'ils n'existent pas. */
-    getByTime(date: string, creneau?: Creneau): Rdv[] {
-        const rdvs = this.rdvs.findByTime(date, creneau)
-        if (!rdvs) throw new NotFoundError("Rendez-vous introuvable")
 
-        return { ...rdvs }
+    getByDate(date: string): Rdv[] {
+        return this.rdvs.findByDate(date)
     }
 
     /**
@@ -22,7 +20,7 @@ export class RdvService {
      */
     create(input: RdvInput): Rdv {
 
-        const rdvCreneau = this.rdvs.findByTime(input.date, input.creneau);
+        const rdvCreneau = this.rdvs.findByDate(input.date).filter((rdv) => rdv.creneau === input.creneau);
         if (rdvCreneau.length >= 3) throw new ConflictError("Aucun rendez-vous disponible à ce créneau")
 
         const rdv = this.rdvs.create({

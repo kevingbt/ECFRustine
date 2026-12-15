@@ -17,7 +17,7 @@ export class RdvRouter implements Router {
             async (request) => {
                 const token = request.headers.authorization?.replace("Bearer ", "") ?? ""
                 this.auth.authenticate(token) //impose à mon utilisateur d'avoir un compte pour récupérer les rdvs
-                return this.rdv.getByTime(request.query.date, request.query.creneau)
+                return this.rdv.getByDate(request.query.date)
             }
         )
 

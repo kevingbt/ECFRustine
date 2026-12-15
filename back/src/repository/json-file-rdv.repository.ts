@@ -1,4 +1,4 @@
-import type { NewRdv, Rdv, Creneau } from "../domain/rdv"
+import type { NewRdv, Rdv } from "../domain/rdv"
 import type { RdvRepository } from "./rdv.repository.js"
 import type { JsonFile } from "./json-file.js"
 
@@ -13,13 +13,8 @@ export class JsonFileRdvRepository implements RdvRepository {
         this.rdvs = file.read()
     }
 
-    findByTime(date: string, creneau?: Creneau): Rdv[] {
-        const rdv = this.rdvs.filter((rdv) => rdv.date === date)
-        if (creneau) {
-            return rdv.filter((rdvAjd) => rdvAjd.creneau == creneau)
-        } else {
-            return rdv
-        }
+    findByDate(date: string): Rdv[] {
+        return this.rdvs.filter((rdv) => rdv.date === date)
     }
 
     create(data: NewRdv): Rdv {

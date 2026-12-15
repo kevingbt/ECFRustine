@@ -1,5 +1,5 @@
-import type { NewRdv, Rdv, Creneau } from "../domain/rdv"
+import type { NewRdv, Rdv } from "../domain/rdv"
 export interface RdvRepository {
-    findByTime(date: string, creneau?: Creneau): Rdv[]
+    findByDate(date: string): Rdv[]
     create(data: NewRdv): Rdv
 }

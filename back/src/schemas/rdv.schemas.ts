@@ -24,6 +24,5 @@ export const rdvRecordSchema = z.object({
 })
 
 export const rdvSearchSchema = z.object({
-    date: z.iso.date("Date invalide"),
-    creneau: z.enum(CRENEAUX, "Créneau invalide").optional(),
+    date: z.iso.date("Date invalide")
 })
