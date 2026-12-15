@@ -1,4 +1,5 @@
 import { ref } from "vue"
+import { router } from "./router"
 
 const API = "api"
 export const token = ref<string | null>(localStorage.getItem("token"))
