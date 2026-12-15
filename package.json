@@ -12,7 +12,9 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "fastify": "^5.12.9",
+    "tailwindcss": "^4.3.5",
     "vue": "rc",
     "vue-router": "^5.7.1"
   },

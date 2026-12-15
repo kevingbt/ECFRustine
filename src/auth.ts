@@ -1,7 +1,6 @@
 import { ref } from "vue"
-import { router } from "./router"
 
-const API = "api"
+const API = "/api"
 export const token = ref<string | null>(localStorage.getItem("token"))
 
 async function post(path: string, body: object) {
