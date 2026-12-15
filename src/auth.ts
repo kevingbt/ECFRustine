@@ -1,6 +1,6 @@
 import { ref } from "vue"
 
-const API = "http://localhost:3000"
+const API = "api"
 export const token = ref<string | null>(localStorage.getItem("token"))
 
 async function post(path: string, body: object) {
@@ -32,7 +32,7 @@ export function logout() {
 export async function getUser() {
     if (!token.value) return null
 
-    const response = await fetch("/api/auth/me", {
+    const response = await fetch(`${API}/auth/me`, {
         headers: { Authorization: `Bearer ${token.value}` },
     })
     if (!response.ok) {

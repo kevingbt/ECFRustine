@@ -22,7 +22,8 @@ export type ContainerOptions = {
 const defaults: ContainerOptions = {
     storage: STORAGE,
     dataDir: fileURLToPath(new URL("../data", import.meta.url)),
-    jwtSecret: "jzvbreziuvbhz"
+    // jwtSecret: "jzvbreziuvbhz"
+    jwtSecret: process.env.JWT_SECRET ?? "secret-de-dev-uniquement"
 }
 
 /**

@@ -5,4 +5,5 @@ const port = Number(process.env.PORT ?? 3000)
 const webOrigin = process.env.WEB_ORIGIN ?? "http://localhost:5173"
 
 const app = buildApp(new Container(), { logger: true, webOrigin })
-await app.listen({ port })
+// await app.listen({ port })
+await app.listen({ port, host: "0.0.0.0" })

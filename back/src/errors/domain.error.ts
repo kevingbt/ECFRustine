@@ -14,5 +14,6 @@ export class ValidationError extends DomainError {}
 /** L'opération entre en conflit avec l'existant (doublon) : 409. */
 export class ConflictError extends DomainError {}
 
+/** Pas authorisé : 401 */
 export class UnauthorizedError extends DomainError {}
 
