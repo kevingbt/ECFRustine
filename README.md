@@ -88,4 +88,5 @@ La page « Inscription » permet aussi de créer un compte, avec un mot de passe
 ## Ce qui manque
  
  - Gestion des prestations (table qui liste les prestations, que les mécaniciens et responsables peuvent remplir avec leurs prestations et utilisables dans le formulaire)
+ - Gestion des stocks par le responsable, uniquement accessible pour lui (route protégée)
  
