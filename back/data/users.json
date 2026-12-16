@@ -1,8 +1,14 @@
 [
   {
+    "id": 1,
     "email": "mecano@gmail.com",
     "mdp": "$2b$10$HTdoec5NL4XRUB3JyOJnsOaVGHRi2ukNCPecinrnYrdcbXeEgyYPC",
-    "role": "mecanicien",
-    "id": 1
+    "role": "mecanicien"
+  },
+  {
+    "email": "responsable@gmail.com",
+    "mdp": "$2b$10$c3HnO.Ja2j.P/b.haA764OsF56VqnRiAf4hNHkZK5edQJJUkJFIRC",
+    "role": "responsable",
+    "id": 2
   }
 ]
